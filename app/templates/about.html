@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About EmotionAI - Learn about our AI-powered emotion recognition technology">
+    <title>About - EmotionAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">🎭</span>
+                <span class="logo-text">EmotionAI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/about" class="nav-link active">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h1 class="about-title">About <span class="gradient-text">EmotionAI</span></h1>
+            <p class="about-subtitle">Understanding Human Emotions Through Artificial Intelligence</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <!-- Overview Card -->
+            <div class="about-card glass-card">
+                <h2>🎯 Our Mission</h2>
+                <p>
+                    EmotionAI is an advanced multimodal emotion recognition system designed to understand human emotions
+                    through the analysis of facial expressions and voice patterns. Our system combines cutting-edge
+                    deep learning techniques to provide accurate and reliable emotion detection.
+                </p>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="about-card glass-card">
+                <h2>🛠️ Technology Stack</h2>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <span class="tech-icon">🐍</span>
+                        <span class="tech-name">Python</span>
+                        <span class="tech-desc">Core Backend</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🌶️</span>
+                        <span class="tech-name">Flask</span>
+                        <span class="tech-desc">Web Framework</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🧠</span>
+                        <span class="tech-name">TensorFlow</span>
+                        <span class="tech-desc">Deep Learning</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">👁️</span>
+                        <span class="tech-name">OpenCV</span>
+                        <span class="tech-desc">Computer Vision</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🎵</span>
+                        <span class="tech-name">Librosa</span>
+                        <span class="tech-desc">Audio Analysis</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">📊</span>
+                        <span class="tech-name">NumPy</span>
+                        <span class="tech-desc">Data Processing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emotions -->
+            <div class="about-card glass-card">
+                <h2>😊 Detected Emotions</h2>
+                <p>Our system can detect the following seven universal emotions:</p>
+                <div class="emotions-showcase">
+                    <div class="emotion-showcase-item">
+                        <span class="showcase-emoji">😠</span>
+                        <span class="showcase-name">Angry</span>
+                    </div>
+                    <div class="emotion-showcase-item">
+                        <span class="showcase-emoji">😌</span>
+                        <span class="showcase-name">Calm</span>
+                    </div>
+                    <div class="emotion-showcase-item">
+                        <span class="showcase-emoji">🤢</span>
+                        <span class="showcase-name">Disgust</span>
+                    </div>
+                    <div class="emotion-showcase-item">
+                        <span class="showcase-emoji">😨</span>
+                        <span class="showcase-name">Fearful</span>
+                    </div>
+                    <div class="emotion-showcase-item">
+                        <span class="showcase-emoji">😊</span>
+                        <span class="showcase-name">Happy</span>
+                    </div>
+                    <div class="emotion-showcase-item">
+                        <span class="showcase-emoji">😐</span>
+                        <span class="showcase-name">Neutral</span>
+                    </div>
+                    <div class="emotion-showcase-item">
+                        <span class="showcase-emoji">😢</span>
+                        <span class="showcase-name">Sad</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="about-card glass-card">
+                <h2>⚙️ How It Works</h2>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Upload</h3>
+                            <p>Upload a video or audio file containing speech or expression</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Process</h3>
+                            <p>Our AI extracts facial features and audio patterns</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Analyze</h3>
+                            <p>Deep learning models classify the detected emotions</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Results</h3>
+                            <p>View comprehensive analysis with confidence scores</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy -->
+            <div class="about-card glass-card">
+                <h2>🔒 Privacy & Security</h2>
+                <p>
+                    Your privacy is our priority. All emotion analysis is performed locally on the server,
+                    and uploaded files are immediately deleted after processing. We do not store, share,
+                    or transmit your media files to any external services.
+                </p>
+            </div>
+
+            <!-- CTA -->
+            <div class="about-cta">
+                <a href="/" class="cta-button">
+                    <span>Try EmotionAI Now</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+# EmotionAI - Emotion Recognition System
+# Python Dependencies
+
+# Web Framework
+Flask==2.3.3
+Werkzeug==2.3.7
+
+# Machine Learning & Deep Learning
+tensorflow==2.13.0
+keras==2.13.1
+
+# Audio Processing
+librosa==0.10.1
+audioread==3.0.1
+soundfile==0.12.1
+
+# Video Processing
+opencv-python==4.8.1.78
+moviepy==1.0.3
+
+# Data Processing
+numpy==1.24.3
+pandas==2.0.3
+scikit-learn==1.3.0
+scipy==1.11.2
+
+# Serialization
+joblib==1.3.2
+
+# Utilities
+tqdm==4.66.1
+Pillow==10.0.1

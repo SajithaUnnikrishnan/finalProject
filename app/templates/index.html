@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="AI-Powered Emotion Recognition System - Analyze emotions from video and audio using deep learning">
+    <meta name="keywords" content="emotion recognition, AI, deep learning, facial expression, speech analysis">
+    <title>EmotionAI - Intelligent Emotion Recognition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/dashboard" class="nav-logo">
+                <span class="logo-icon">🎭</span>
+                <span class="logo-text">EmotionAI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link active">Dashboard</a>
+                <a href="/history" class="nav-link">History</a>
+                <a href="/about" class="nav-link">About</a>
+                <div class="user-menu">
+                    <span class="user-greeting">👋 Hi, {{ user_name }}</span>
+                    <a href="/logout" class="nav-link nav-btn-logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-icon">✨</span>
+                <span>AI-Powered Analysis</span>
+            </div>
+            <h1 class="hero-title">
+                Understand <span class="gradient-text">Emotions</span>
+                <br>Through AI
+            </h1>
+            <p class="hero-subtitle">
+                Advanced multimodal emotion recognition system that analyzes facial expressions
+                and voice patterns to identify human emotions with high accuracy.
+            </p>
+
+            <!-- Emotion Icons -->
+            <div class="emotion-icons">
+                <span class="emotion-icon" data-emotion="happy" title="Happy">😊</span>
+                <span class="emotion-icon" data-emotion="sad" title="Sad">😢</span>
+                <span class="emotion-icon" data-emotion="angry" title="Angry">😠</span>
+                <span class="emotion-icon" data-emotion="fearful" title="Fearful">😨</span>
+                <span class="emotion-icon" data-emotion="calm" title="Calm">😌</span>
+                <span class="emotion-icon" data-emotion="disgust" title="Disgust">🤢</span>
+                <span class="emotion-icon" data-emotion="neutral" title="Neutral">😐</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload-section">
+        <div class="container">
+            <div class="upload-card glass-card">
+                <div class="upload-header">
+                    <h2>Upload Your Media</h2>
+                    <p>Upload a video or audio file to analyze emotions</p>
+                </div>
+
+                <!-- Analysis Mode Selection -->
+                <div class="mode-selection">
+                    <label class="mode-label">Analysis Mode:</label>
+                    <div class="mode-buttons">
+                        <button type="button" class="mode-btn active" data-mode="both">
+                            <span class="mode-icon">🎬</span>
+                            <span>Video + Audio</span>
+                        </button>
+                        <button type="button" class="mode-btn" data-mode="video">
+                            <span class="mode-icon">📹</span>
+                            <span>Video Only</span>
+                        </button>
+                        <button type="button" class="mode-btn" data-mode="audio">
+                            <span class="mode-icon">🎵</span>
+                            <span>Audio Only</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Upload Zone -->
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="file-input" accept=".mp4,.avi,.mov,.mkv,.wav,.mp3,.webm" hidden>
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drag & drop your file here</p>
+                    <p class="upload-subtext">or click to browse</p>
+                    <p class="upload-formats">Supported: MP4, AVI, MOV, MKV, WAV, MP3</p>
+                </div>
+
+                <!-- File Preview -->
+                <div class="file-preview" id="file-preview" style="display: none;">
+                    <div class="file-info">
+                        <span class="file-icon">📁</span>
+                        <div class="file-details">
+                            <span class="file-name" id="file-name"></span>
+                            <span class="file-size" id="file-size"></span>
+                        </div>
+                        <button class="remove-btn" id="remove-file">✕</button>
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <button class="analyze-btn" id="analyze-btn" disabled>
+                    <span class="btn-text">Analyze Emotions</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section" style="display: none;">
+        <div class="container">
+            <div class="results-card glass-card">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <button class="new-analysis-btn" id="new-analysis-btn">
+                        <span>+ New Analysis</span>
+                    </button>
+                </div>
+
+                <!-- Main Result -->
+                <div class="main-result">
+                    <div class="detected-emotion">
+                        <span class="emotion-emoji" id="result-emoji">😊</span>
+                        <div class="emotion-details">
+                            <span class="emotion-label">Detected Emotion</span>
+                            <span class="emotion-name" id="result-emotion">Happy</span>
+                        </div>
+                    </div>
+                    <div class="confidence-display">
+                        <div class="confidence-ring">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="confidence-bg" cx="50" cy="50" r="45" />
+                                <circle class="confidence-fill" id="confidence-ring" cx="50" cy="50" r="45" />
+                            </svg>
+                            <span class="confidence-value" id="confidence-value">0%</span>
+                        </div>
+                        <span class="confidence-label">Confidence</span>
+                    </div>
+                </div>
+
+                <!-- Emotion Probabilities -->
+                <div class="probabilities-section">
+                    <h3>All Emotions Analysis</h3>
+                    <div class="probabilities-grid" id="probabilities-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Modality Results -->
+                <div class="modality-results" id="modality-results">
+                    <div class="modality-card" id="video-result" style="display: none;">
+                        <h4>📹 Video Analysis</h4>
+                        <div class="modality-prediction" id="video-prediction"></div>
+                    </div>
+                    <div class="modality-card" id="audio-result" style="display: none;">
+                        <h4>🎵 Audio Analysis</h4>
+                        <div class="modality-prediction" id="audio-prediction"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Analyzing emotions...</p>
+            <p class="loading-subtext">This may take a few moments</p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">📹</div>
+                    <h3>Facial Analysis</h3>
+                    <p>Deep learning model analyzes facial expressions from video frames to detect emotional patterns.
+                    </p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🎵</div>
+                    <h3>Voice Analysis</h3>
+                    <p>Speech patterns and vocal features are analyzed using mel spectrograms and neural networks.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>AI Fusion</h3>
+                    <p>Both modalities are combined using intelligent fusion for more accurate predictions.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>All processing happens locally. Your files are never stored or sent to external servers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

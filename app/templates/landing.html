@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EmotionAI - Advanced AI-Powered Emotion Recognition System">
+    <title>EmotionAI - Understand Emotions Through AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+
+<body class="landing-body">
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar landing-nav">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">🎭</span>
+                <span class="logo-text">EmotionAI</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#emotions" class="nav-link">Emotions</a>
+                <a href="/login" class="nav-link nav-btn-outline">Login</a>
+                <a href="/register" class="nav-link nav-btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="landing-hero">
+        <div class="hero-content">
+            <div class="hero-badge animate-fade-in">
+                <span class="badge-icon">🚀</span>
+                <span>Next-Generation Emotion AI</span>
+            </div>
+
+            <h1 class="landing-title animate-slide-up">
+                Decode Human
+                <span class="gradient-text animated-gradient">Emotions</span>
+                <br>With Precision AI
+            </h1>
+
+            <p class="landing-subtitle animate-slide-up delay-1">
+                Experience the future of emotion recognition. Our advanced AI analyzes
+                facial expressions and voice patterns to understand emotions with
+                unprecedented accuracy.
+            </p>
+
+            <!-- Floating Emotion Emojis -->
+            <div class="floating-emojis">
+                <span class="floating-emoji" style="--delay: 0s; --x: -150px; --y: -50px;">😊</span>
+                <span class="floating-emoji" style="--delay: 0.5s; --x: 180px; --y: -80px;">😢</span>
+                <span class="floating-emoji" style="--delay: 1s; --x: -200px; --y: 60px;">😠</span>
+                <span class="floating-emoji" style="--delay: 1.5s; --x: 220px; --y: 40px;">😨</span>
+                <span class="floating-emoji" style="--delay: 2s; --x: -100px; --y: 120px;">😌</span>
+                <span class="floating-emoji" style="--delay: 2.5s; --x: 120px; --y: 100px;">🤢</span>
+                <span class="floating-emoji" style="--delay: 3s; --x: 0px; --y: -120px;">😐</span>
+            </div>
+
+            <div class="hero-cta animate-slide-up delay-2">
+                <a href="/register" class="cta-primary">
+                    <span>Start Free Analysis</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#how-it-works" class="cta-secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polygon points="10,8 16,12 10,16" fill="currentColor" />
+                    </svg>
+                    <span>Watch Demo</span>
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero-stats animate-fade-in delay-3">
+                <div class="stat-item">
+                    <span class="stat-value">7</span>
+                    <span class="stat-label">Emotions Detected</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">95%</span>
+                    <span class="stat-label">Accuracy Rate</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">2s</span>
+                    <span class="stat-label">Analysis Time</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="hero-visual animate-float">
+            <div class="visual-card glass-card">
+                <div class="visual-header">
+                    <div class="visual-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="visual-title">EmotionAI Analysis</span>
+                </div>
+                <div class="visual-content">
+                    <div class="analysis-result">
+                        <span class="result-emoji">😊</span>
+                        <div class="result-info">
+                            <span class="result-label">Detected Emotion</span>
+                            <span class="result-value">Happy</span>
+                        </div>
+                        <div class="confidence-badge">95%</div>
+                    </div>
+                    <div class="emotion-bars">
+                        <div class="bar-item">
+                            <span class="bar-label">Happy</span>
+                            <div class="bar-track">
+                                <div class="bar-fill happy" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Calm</span>
+                            <div class="bar-track">
+                                <div class="bar-fill calm" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Neutral</span>
+                            <div class="bar-track">
+                                <div class="bar-fill neutral" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Features</span>
+                <h2 class="section-title">Powerful <span class="gradient-text">AI Capabilities</span></h2>
+                <p class="section-desc">Our cutting-edge technology combines multiple modalities for accurate emotion
+                    detection</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrap gradient-bg">
+                        <span class="feature-icon">📹</span>
+                    </div>
+                    <h3>Facial Analysis</h3>
+                    <p>Deep learning models analyze micro-expressions and facial features in real-time</p>
+                    <ul class="feature-list">
+                        <li>Face detection & tracking</li>
+                        <li>Expression recognition</li>
+                        <li>Multi-face support</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card glass-card featured">
+                    <div class="featured-badge">Most Popular</div>
+                    <div class="feature-icon-wrap gradient-bg">
+                        <span class="feature-icon">🎬</span>
+                    </div>
+                    <h3>Multimodal Fusion</h3>
+                    <p>Combines video and audio analysis for the most accurate emotion detection</p>
+                    <ul class="feature-list">
+                        <li>Video + audio analysis</li>
+                        <li>Intelligent fusion</li>
+                        <li>Higher accuracy</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrap gradient-bg">
+                        <span class="feature-icon">🎵</span>
+                    </div>
+                    <h3>Voice Analysis</h3>
+                    <p>Advanced audio processing to detect emotional patterns in speech</p>
+                    <ul class="feature-list">
+                        <li>Mel spectrogram analysis</li>
+                        <li>Voice pattern detection</li>
+                        <li>Tone classification</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Process</span>
+                <h2 class="section-title">How <span class="gradient-text">It Works</span></h2>
+                <p class="section-desc">Three simple steps to understand emotions</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">📤</div>
+                    <h3>Upload Media</h3>
+                    <p>Upload a video or audio file containing the emotional content you want to analyze</p>
+                </div>
+                <div class="step-connector">
+                    <svg width="100" height="20" viewBox="0 0 100 20">
+                        <path d="M0 10 L90 10 M80 5 L90 10 L80 15" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">🧠</div>
+                    <h3>AI Processing</h3>
+                    <p>Our deep learning models analyze facial expressions and voice patterns</p>
+                </div>
+                <div class="step-connector">
+                    <svg width="100" height="20" viewBox="0 0 100 20">
+                        <path d="M0 10 L90 10 M80 5 L90 10 L80 15" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">📊</div>
+                    <h3>Get Results</h3>
+                    <p>Receive detailed emotion breakdown with confidence scores</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emotions Section -->
+    <section class="emotions-section" id="emotions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Detection</span>
+                <h2 class="section-title">7 <span class="gradient-text">Core Emotions</span></h2>
+                <p class="section-desc">Our AI can accurately detect these universal human emotions</p>
+            </div>
+
+            <div class="emotions-grid">
+                <div class="emotion-card" style="--color: #ef4444;">
+                    <span class="emotion-emoji-large">😠</span>
+                    <h3>Angry</h3>
+                    <p>Frustration & irritation</p>
+                </div>
+                <div class="emotion-card" style="--color: #22c55e;">
+                    <span class="emotion-emoji-large">😌</span>
+                    <h3>Calm</h3>
+                    <p>Peace & relaxation</p>
+                </div>
+                <div class="emotion-card" style="--color: #a855f7;">
+                    <span class="emotion-emoji-large">🤢</span>
+                    <h3>Disgust</h3>
+                    <p>Revulsion & disapproval</p>
+                </div>
+                <div class="emotion-card" style="--color: #f97316;">
+                    <span class="emotion-emoji-large">😨</span>
+                    <h3>Fearful</h3>
+                    <p>Anxiety & apprehension</p>
+                </div>
+                <div class="emotion-card" style="--color: #eab308;">
+                    <span class="emotion-emoji-large">😊</span>
+                    <h3>Happy</h3>
+                    <p>Joy & positivity</p>
+                </div>
+                <div class="emotion-card" style="--color: #3b82f6;">
+                    <span class="emotion-emoji-large">😐</span>
+                    <h3>Neutral</h3>
+                    <p>Balanced state</p>
+                </div>
+                <div class="emotion-card" style="--color: #6366f1;">
+                    <span class="emotion-emoji-large">😢</span>
+                    <h3>Sad</h3>
+                    <p>Sorrow & grief</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card glass-card">
+                <h2>Ready to Understand Emotions?</h2>
+                <p>Start analyzing emotions with our powerful AI technology today.</p>
+                <div class="cta-buttons">
+                    <a href="/register" class="cta-primary">
+                        <span>Create Free Account</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a href="/login" class="cta-outline">Already have an account?</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+
+
+    <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+
+</html>
